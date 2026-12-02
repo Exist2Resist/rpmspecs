@@ -1,5 +1,5 @@
 {
- "_comment": "Pakker der ikke submittes til bestemte chroots. Nøgle = ark-navn (alle chroots med den ark; spejler spec'ernes ExclusiveArch drevet af %qt6_qtwebengine_arches i qt6/macros.qt6-srpm: COPR markerer en udelukket ark som 'failed' efter spec-parse, så orkestratoren springer over ved submit og ignorerer ved gating) ELLER fuldt chroot-navn (kun det chroot — bruges når en pakke kan bygges til ark'en på Fedora men ikke på en specifik el10-variant). Pakker der kun betinget bruger qtwebengine (%ifarch) er IKKE listet — de bygger stadig på ppc64le.",
+ "_comment": "Pakker der ikke submittes til bestemte chroots. N\u00f8gle = ark-navn (alle chroots med den ark; spejler spec'ernes ExclusiveArch drevet af %qt6_qtwebengine_arches i qt6/macros.qt6-srpm: COPR markerer en udelukket ark som 'failed' efter spec-parse, s\u00e5 orkestratoren springer over ved submit og ignorerer ved gating) ELLER fuldt chroot-navn (kun det chroot \u2014 bruges n\u00e5r en pakke kan bygges til ark'en p\u00e5 Fedora men ikke p\u00e5 en specifik el10-variant). Pakker der kun betinget bruger qtwebengine (%ifarch) er IKKE listet \u2014 de bygger stadig p\u00e5 ppc64le.",
  "ppc64le": [
   "qt6-qtwebengine",
   "kaccounts-providers",
@@ -9,7 +9,7 @@
   "skanpage",
   "qt6-qtwebview"
  ],
- "_comment2": "Chroot-scopede nøgler (fuldt chroot-navn) understøttes også, men bruges pt. ikke. Historik: sonic-login-manager var midlertidigt udelukket fra ppc64le pga. manglende xlibre-xf86-input-libinput i copr_xlibre_xlibre_xserver-repoet — udelukkelsen blev fjernet da maintaineren byggede driveren til ppc64le.",
+ "_comment2": "Chroot-scopede n\u00f8gler (fuldt chroot-navn) underst\u00f8ttes ogs\u00e5, men bruges pt. ikke. Historik: sonic-login-manager var midlertidigt udelukket fra ppc64le pga. manglende xlibre-xf86-input-libinput i copr_xlibre_xlibre_xserver-repoet \u2014 udelukkelsen blev fjernet da maintaineren byggede driveren til ppc64le.",
  "fedora-44-x86_64": [
   "kf6-filesystem",
   "kf6-kcalendarcore",
@@ -19,6 +19,7 @@
   "kf6-threadweaver",
   "kwayland",
   "layer-shell-qt",
+  "okular-poppler",
   "phonon-qt6",
   "qca-qt6",
   "qcoro-qt6",
@@ -58,6 +59,7 @@
   "kf6-threadweaver",
   "kwayland",
   "layer-shell-qt",
+  "okular-poppler",
   "phonon-qt6",
   "qca-qt6",
   "qcoro-qt6",
@@ -97,6 +99,7 @@
   "kf6-threadweaver",
   "kwayland",
   "layer-shell-qt",
+  "okular-poppler",
   "phonon-qt6",
   "qca-qt6",
   "qcoro-qt6",
@@ -136,6 +139,7 @@
   "kf6-threadweaver",
   "kwayland",
   "layer-shell-qt",
+  "okular-poppler",
   "phonon-qt6",
   "qca-qt6",
   "qcoro-qt6",
@@ -175,6 +179,7 @@
   "kf6-threadweaver",
   "kwayland",
   "layer-shell-qt",
+  "okular-poppler",
   "phonon-qt6",
   "qca-qt6",
   "qcoro-qt6",
@@ -214,6 +219,7 @@
   "kf6-threadweaver",
   "kwayland",
   "layer-shell-qt",
+  "okular-poppler",
   "phonon-qt6",
   "qca-qt6",
   "qcoro-qt6",
@@ -244,6 +250,6 @@
   "qt6-qtwebengine",
   "qt6-qtwebsockets"
  ],
- "_comment3": "fc-skip (bloed overgang, nov-2026): Fedora shipper disse navne selv (qt6-*, kf6-*-compat, leaf-libs) — vores builds paa fedora-chroots er unoevdige skygger under distro-qt-modellen. Eksisterende fc-builds bliver liggende og udgaar naar Fedora overhaler NVR. packagekit-qt6 er bevidst IKKE med: Fedoras pakke hedder PackageKit-Qt6 (andet navn) og vores consumers kræver vores.",
- "_comment_alma": "alma+epel-10-x86_64_v2-backfill afsluttet nov-18-2026: alle tiers byggede. Den midlertidige udelukkelse af kde-inotify-survey/sonic-desktop-interface/sonic-win/sonic-workspace er fjernet — de bygger nu mod det fyldte repo."
+ "_comment3": "fc-skip (bloed overgang, nov-2026): Fedora shipper disse navne selv (qt6-*, kf6-*-compat, leaf-libs) \u2014 vores builds paa fedora-chroots er unoevdige skygger under distro-qt-modellen. Eksisterende fc-builds bliver liggende og udgaar naar Fedora overhaler NVR. packagekit-qt6 er bevidst IKKE med: Fedoras pakke hedder PackageKit-Qt6 (andet navn) og vores consumers kr\u00e6ver vores.",
+ "_comment_alma": "alma+epel-10-x86_64_v2-backfill afsluttet nov-18-2026: alle tiers byggede. Den midlertidige udelukkelse af kde-inotify-survey/sonic-desktop-interface/sonic-win/sonic-workspace er fjernet \u2014 de bygger nu mod det fyldte repo."
 }

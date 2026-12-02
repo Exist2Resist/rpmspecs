@@ -9,7 +9,7 @@
 Name:    sonic-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.8.2
-Release:        8%{?dist}
+Release:        11%{?dist}
 
 # Automatically converted from old format: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT - review is highly recommended.
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -47,10 +47,6 @@ Source41:       spice-vdagent.conf
 Patch106:       plasma-workspace-5.27.80-enable-open-terminal-action.patch
 # default to enable the lock/logout actions
 Patch107:       plasma-workspace-5.27.80-enable-lock-logout-action.patch
-# X11: defer mask/blur-region/screen-region updates to the end of the
-# floatingness animation instead of applying them every frame
-Patch110:       sonic-workspace-panel-anim.patch
-
 # udev
 BuildRequires:  zlib-devel
 BuildRequires:  libGL-devel
@@ -406,7 +402,9 @@ Documentation and user manuals for %{name}.
 %package        x11
 Summary:        SonicDE X11 session
 #Requires:       %%{name}%%{?_isa} = %%{version}-%%{release}
-Requires: xlibre-xserver-Xorg
+# canonical server name: provided by xlibre-xserver-Xorg on EL10 and by
+# stock xorg-x11-server-Xorg on Fedora, so either server satisfies it
+Requires:       xorg-x11-server-Xorg
 Obsoletes:      plasma-workspace-x11
 Provides:       plasma-workspace-x11 = %{version}-%{release}
 
@@ -680,6 +678,22 @@ fi
 
 
 %changelog
+* Sat Nov 21 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.8.2-11
+- x11: require xorg-x11-server-Xorg instead of xlibre-xserver-Xorg -
+  the canonical name is provided by XLibre on EL10 and by stock Xorg
+  on Fedora, so SonicDE now installs on a distro X server too
+  (github.com/orgs/Sonic-DE/discussions/41).
+
+* Fri Nov 20 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.8.2-10
+- Re-add the panel floatingness patch unchanged for the dev repo, so
+  the animation work remains testable while the production repo ships
+  the clean upstream experience.
+
+* Fri Nov 20 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.8.2-9
+- Drop the in-house panel floatingness patches for now: ship a clean
+  upstream SonicDE panel experience in the production repo while the
+  animation work is validated in the dev repo (and ideally upstream).
+
 * Tue Nov 17 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.8.2-8
 - X11: jump the panel floatingness transition to its end state
   when it is triggered by a virtual desktop switch; repainting

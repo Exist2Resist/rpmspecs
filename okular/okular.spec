@@ -18,7 +18,7 @@
 Name:    okular
 Summary: A document viewer
 Version: 26.08.3
-Release: 3%{?dist}
+Release: 4%{?dist}
 
 License: GPL-2.0-only
 URL:     https://www.kde.org/applications/graphics/okular/
@@ -83,7 +83,17 @@ BuildRequires: libjpeg-devel
 BuildRequires: libtiff-devel
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(libmarkdown)
+%if 0%{?fedora}
 BuildRequires: (pkgconfig(poppler-qt6) or fedora-release >= 46)
+%else
+# EL10's poppler is 24.02, below upstream's 24.08 floor — use our private build.
+# The -devel packages satisfy the Requires.private of our poppler.pc.
+BuildRequires: okular-poppler-devel
+BuildRequires: libcurl-devel
+BuildRequires: nss-devel
+BuildRequires: openjpeg2-devel
+BuildRequires: lcms2-devel
+%endif
 BuildRequires: pkgconfig(zlib)
 %if 0%{?fedora}
 BuildRequires: pkgconfig(ddjvuapi) 
@@ -129,6 +139,14 @@ Recommends: ghostscript-core
 Summary: Okular kpart plugin
 # translations moved here
 Conflicts: kde-l10n < 17.03
+# the generators are built against this exact core — the bare soname dep
+# is also satisfied by EPEL's older okular-libs and produces a broken stack
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+%if ! 0%{?fedora}
+# the poppler generator links our private build via RUNPATH — a plain
+# libpoppler-qt6.so.3 dep could be satisfied by EPEL's older poppler-qt6
+Requires: okular-poppler%{_isa} >= 26.08.0
+%endif
 %description part
 %{summary}.
 
@@ -145,7 +163,14 @@ sed -i -e 's|^add_subdirectory( mobile )|#add_subdirectory( mobile )|' CMakeList
 
 
 %build
+%if ! 0%{?fedora}
+# ECM's FindPoppler locates poppler via pkg-config — point it at the private build
+export PKG_CONFIG_PATH=%{_libdir}/okular-poppler/lib64/pkgconfig
+%endif
 %cmake_kf6 -DOKULAR_UI=desktop \
+%if ! 0%{?fedora}
+	-DCMAKE_INSTALL_RPATH=%{_libdir}/okular-poppler/lib64 \
+%endif
 	-DFORCE_NOT_REQUIRED_DEPENDENCIES="CHM;LibZip;DjVuLibre;EPub;KF6Purpose;Qt6TextToSpeech;Poppler%{!?postscript:;LibSpectre}"
 
 %cmake_build
@@ -213,6 +238,13 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ok
 
 
 %changelog
+* Thu Nov 19 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 26.08.3-4
+- Fix missing PDF support on EL10: link the poppler generator against
+  the new okular-poppler private build (EL10's poppler 24.02 is below
+  upstream's 24.08 minimum, so the generator was silently skipped)
+- Pin okular-part to the matching okular-libs so EPEL's older libs
+  package cannot satisfy the bare soname dependency
+
 * Mon Nov 16 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 26.08.3-3
 - Relax Qt6/KF6 version pins via %{_sonicde_qt6_eq}/%{_sonicde_kf6_eq}:
   exact = on EL, >= floor on Fedora so the distro Qt6/KF6 stack

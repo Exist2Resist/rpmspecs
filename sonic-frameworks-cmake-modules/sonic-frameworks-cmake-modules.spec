@@ -21,7 +21,7 @@
 Name:           sonic-frameworks-cmake-modules
 Summary: Additional modules for CMake build system
 Version:        6.31.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 # kde-modules/clang-format.cmake is MIT
 License: BSD-3-Clause AND BSD-2-Clause AND MIT
 #URL:     https://api.kde.org/ecm/
@@ -44,8 +44,8 @@ Patch3: 0001-Revert-Add-PYTHONPATH-to-prefix.sh-if-python-is-avai.patch
 
 BuildRequires: sonic-rpm-macros
 BuildRequires: make
-# qcollectiongenerator
-BuildRequires: qt5-qttools-devel
+# Qt6ToolsTools cmake package (qhelpgenerator) — docs are Qt6-based in ECM 6.x
+BuildRequires: qt6-qttools-devel >= 6.11
 # sphinx-build
 BuildRequires: python3-sphinx
 BuildRequires: python3-sphinxcontrib-qthelp
@@ -109,6 +109,11 @@ make test ARGS="--output-on-failure --timeout 300" -C %{_vpath_builddir} ||:
 %{_qt6_docdir}/*.qch
 
 %changelog
+* Thu Nov 19 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.31.0-6
+- Build documentation with qt6-qttools-devel instead of qt5-qttools-devel:
+  ECM 6.x uses Qt6ToolsTools, and qt5-doctools is uninstallable on
+  alma+epel-10-x86_64_v2 (missing libclang.so.21.1)
+
 * Tue Nov 17 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.31.0-5
 - Drop version bound on fork Obsoletes so distro packages
   with a higher NVR (e.g. Fedora kf6-6.32) are replaced cleanly
