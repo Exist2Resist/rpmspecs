@@ -13,7 +13,7 @@
 Name:           sonic-workspace-addons
 Summary: Additional Plasmoids for Plasma 6
 Version:        6.8.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 
 %global source_licenses %{shrink:
     BSD-3-Clause AND
@@ -109,7 +109,7 @@ Requires:       sonic-frameworks-quick-ui-addons%{?_isa}
 
 Provides:       kdeplasma-addons = %{version}-%{release}
 Provides:       kdeplasma-addons%{?_isa} = %{version}-%{release}
-Obsoletes:      kdeplasma-addons < %{version}-%{release}
+Obsoletes:      kdeplasma-addons
 
 %description
 %{summary}.
@@ -218,6 +218,12 @@ developing applications that use %{name}.
 %{_libdir}/cmake/PlasmaWeather/
 
 %changelog
+* Mon Dec 7 2026 Exist2Resist <8682792+Exist2Resist@users.noreply.github.com> - 6.8.2-4
+- Drop the version cap on Obsoletes: kdeplasma-addons.
+  Fedora 45 ships 6.8.4, which is not less than 6.8.2-3,
+  so the capped obsolete left both packages installed and
+  the transaction failed on file conflicts.
+
 * Tue Nov 17 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.8.2-3
 - Drop version bound on fork Obsoletes so distro packages
   with a higher NVR (e.g. Fedora kf6-6.32) are replaced cleanly
