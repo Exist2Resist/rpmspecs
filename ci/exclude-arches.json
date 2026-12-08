@@ -48,7 +48,16 @@
   "qt6-qtwayland",
   "qt6-qtwebchannel",
   "qt6-qtwebengine",
-  "qt6-qtwebsockets"
+  "qt6-qtwebsockets",
+  "python-pyside6",
+  "qt6-qt3d",
+  "qt6-qtdatavis3d",
+  "qt6-qtgraphs",
+  "qt6-qtnetworkauth",
+  "qt6-qtremoteobjects",
+  "qt6-qtscxml",
+  "qt6-qtserialbus",
+  "qt6-qtwebview"
  ],
  "fedora-44-aarch64": [
   "kf6-filesystem",
@@ -88,7 +97,16 @@
   "qt6-qtwayland",
   "qt6-qtwebchannel",
   "qt6-qtwebengine",
-  "qt6-qtwebsockets"
+  "qt6-qtwebsockets",
+  "python-pyside6",
+  "qt6-qt3d",
+  "qt6-qtdatavis3d",
+  "qt6-qtgraphs",
+  "qt6-qtnetworkauth",
+  "qt6-qtremoteobjects",
+  "qt6-qtscxml",
+  "qt6-qtserialbus",
+  "qt6-qtwebview"
  ],
  "fedora-44-ppc64le": [
   "kf6-filesystem",
@@ -128,7 +146,16 @@
   "qt6-qtwayland",
   "qt6-qtwebchannel",
   "qt6-qtwebengine",
-  "qt6-qtwebsockets"
+  "qt6-qtwebsockets",
+  "python-pyside6",
+  "qt6-qt3d",
+  "qt6-qtdatavis3d",
+  "qt6-qtgraphs",
+  "qt6-qtnetworkauth",
+  "qt6-qtremoteobjects",
+  "qt6-qtscxml",
+  "qt6-qtserialbus",
+  "qt6-qtwebview"
  ],
  "fedora-45-x86_64": [
   "kf6-filesystem",
@@ -168,7 +195,16 @@
   "qt6-qtwayland",
   "qt6-qtwebchannel",
   "qt6-qtwebengine",
-  "qt6-qtwebsockets"
+  "qt6-qtwebsockets",
+  "python-pyside6",
+  "qt6-qt3d",
+  "qt6-qtdatavis3d",
+  "qt6-qtgraphs",
+  "qt6-qtnetworkauth",
+  "qt6-qtremoteobjects",
+  "qt6-qtscxml",
+  "qt6-qtserialbus",
+  "qt6-qtwebview"
  ],
  "fedora-45-aarch64": [
   "kf6-filesystem",
@@ -208,7 +244,16 @@
   "qt6-qtwayland",
   "qt6-qtwebchannel",
   "qt6-qtwebengine",
-  "qt6-qtwebsockets"
+  "qt6-qtwebsockets",
+  "python-pyside6",
+  "qt6-qt3d",
+  "qt6-qtdatavis3d",
+  "qt6-qtgraphs",
+  "qt6-qtnetworkauth",
+  "qt6-qtremoteobjects",
+  "qt6-qtscxml",
+  "qt6-qtserialbus",
+  "qt6-qtwebview"
  ],
  "fedora-45-ppc64le": [
   "kf6-filesystem",
@@ -248,7 +293,16 @@
   "qt6-qtwayland",
   "qt6-qtwebchannel",
   "qt6-qtwebengine",
-  "qt6-qtwebsockets"
+  "qt6-qtwebsockets",
+  "python-pyside6",
+  "qt6-qt3d",
+  "qt6-qtdatavis3d",
+  "qt6-qtgraphs",
+  "qt6-qtnetworkauth",
+  "qt6-qtremoteobjects",
+  "qt6-qtscxml",
+  "qt6-qtserialbus",
+  "qt6-qtwebview"
  ],
  "_comment3": "fc-skip (bloed overgang, nov-2026): Fedora shipper disse navne selv (qt6-*, kf6-*-compat, leaf-libs) \u2014 vores builds paa fedora-chroots er unoevdige skygger under distro-qt-modellen. Eksisterende fc-builds bliver liggende og udgaar naar Fedora overhaler NVR. packagekit-qt6 er bevidst IKKE med: Fedoras pakke hedder PackageKit-Qt6 (andet navn) og vores consumers kr\u00e6ver vores.",
  "_comment_alma": "alma+epel-10-x86_64_v2-backfill afsluttet nov-18-2026: alle tiers byggede. Den midlertidige udelukkelse af kde-inotify-survey/sonic-desktop-interface/sonic-win/sonic-workspace er fjernet \u2014 de bygger nu mod det fyldte repo."

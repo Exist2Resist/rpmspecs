@@ -10,7 +10,7 @@
 
 Name:           python-%{pypi_name}
 Version:        6.11.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Python bindings for the Qt 6 cross-platform application and UI framework
 
 License:        LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -131,6 +131,7 @@ BuildRequires:  cmake(Qt63DLogic) >= %{qt6ver}
 BuildRequires:  cmake(Qt63DAnimation) >= %{qt6ver}
 BuildRequires:  cmake(Qt63DExtras) >= %{qt6ver}
 
+BuildRequires:  qt6-rpm-macros = %{qt6ver}
 BuildRequires:  qt6-qtbase-private-devel >= %{qt6ver}
 
 # Qt Tools
@@ -150,6 +151,8 @@ provides access to the complete Qt 6+ framework.
 
 %package -n     python%{python3_pkgversion}-%{pypi_name}
 Provides:       python%{python3_pkgversion}-%{camel_name} = %{version}-%{release}
+# Private API tag must match the qtbase this was built against.
+%{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 Summary:        %{summary}
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{pypi_name}}
 %{?python_provide:%python_provide python%{python3_pkgversion}-%{camel_name}}
@@ -373,6 +376,10 @@ export LD_LIBRARY_PATH="%{buildroot}%{_libdir}"
 %endif
 
 %changelog
+* Tue Dec 8 2026 Exist2Resist <8682792+Exist2Resist@users.noreply.github.com> - 6.11.3-2
+- Require the qtbase private API this build was linked against.
+  A 6.11.3 PySide cannot import on Fedora 45's qt6-qtbase 6.11.2.
+
 * Tue Nov 17 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.11.3-1
 - Rebuilt against SonicDE qt6 6.11.3 (fixes Qt_6.10_PRIVATE_API removal on EL10)
 

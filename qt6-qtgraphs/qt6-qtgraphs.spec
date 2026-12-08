@@ -10,7 +10,7 @@
 Summary: The Qt Graphs module enables you to visualize data in 3D
 Name:    qt6-%{qt_module}
 Version:        6.11.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 License: BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-3.0-only
 URL:     https://doc.qt.io/qt-6/qtgraphs-index.html
@@ -36,7 +36,10 @@ BuildRequires: cmake(Qt6QuickTest)
 BuildRequires: cmake(Qt6QuickWidgets)
 BuildRequires: cmake(Qt6Test)
 BuildRequires: cmake(Qt6Quick3D)
+BuildRequires: qt6-rpm-macros = %{version}
 BuildRequires: qt6-qtbase-private-devel
+# Private API tag must match the qtbase this was built against.
+%{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 
 %description
 The Qt Graphs module enables you to visualize data in 3D as bar,
@@ -124,6 +127,11 @@ popd
 %endif
 
 %changelog
+* Tue Dec 8 2026 Exist2Resist <8682792+Exist2Resist@users.noreply.github.com> - 6.11.3-2
+- Require the qtbase private API this build was linked against.
+  Without it, dnf installs 6.11.3 over Fedora 45's 6.11.2 and the
+  module fails to load.
+
 * Mon Nov 16 2026 Anders da Silva Rytter Hansen <andersrh@users.noreply.github.com> - 6.11.3-1
 - Import qt6 module into the SonicDE EL10 Qt stack: our qt6-6.11.3
   replaces EPEL's 6.10 so EPEL-built modules were getting removed as
